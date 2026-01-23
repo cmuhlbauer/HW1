@@ -11,7 +11,7 @@ public class PritheeTest {
         Random fixedRandom = new Random() { // make next word be 'Two'
             @Override
             public int nextInt(int bound) {
-                return 0;
+                return 0; 
             }
         };
 
