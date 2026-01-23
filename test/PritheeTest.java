@@ -11,16 +11,33 @@ public class PritheeTest {
         Random fixedRandom = new Random() { // make next word be 'Two'
             @Override
             public int nextInt(int bound) {
-                return 0; 
+                return 0;
             }
         };
 
-        String input = "two";
+        String input = "two\n";
         Scanner scanner = new Scanner(input);
 
         Prithee prithee = new Prithee(fixedRandom, scanner);
         boolean result = prithee.ask();
         assertTrue(result, "The guess should be correct");
+
+    }
+    @Test
+    void askinccorrect() {
+        Random fixedRandom = new Random() { // make next word be 'households'
+            @Override
+            public int nextInt(int bound) {
+                return 1;
+            }
+        };
+
+        String input = "hhhhh\n";
+        Scanner scanner = new Scanner(input);
+
+        Prithee prithee = new Prithee(fixedRandom, scanner);
+        boolean result = prithee.ask();
+        assertFalse(result, "The guess should be incorrect");
 
     }
 }

@@ -2,7 +2,9 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Prithee {
-    static String sonnet = "\nTwo households, both alike in dignity,\n" +
+    private Random random;
+    private Scanner scanner;
+    static String sonnet = "Two households, both alike in dignity,\n" +
             "In fair Verona, where we lay our scene,\n" +
             "From ancient grudge break to new mutiny,\n" +
             "Where civil blood makes civil hands unclean.\n" +
@@ -20,15 +22,21 @@ public class Prithee {
 
     static String[] words = sonnet.split("[,;\\s.\\n]+");
 
-    public Prithee(String index, String scanner) {
-
-
+    public Prithee(Random random, Scanner scanner) {
+        this.random = random;
+        this.scanner = scanner;
     }
 
-    public static boolean ask() {
-        Random random = new Random();
-        int randomInt = random.nextInt(105); // 106 words in the sonnet
-        Scanner scanner = new Scanner(System.in);
+    public Prithee() {
+        this.random = new Random();
+        this.scanner = new Scanner(System.in);
+    }
+
+
+    public boolean ask() {
+        //Random random = new Random();
+        int randomInt = random.nextInt(words.length); // 106 words in the sonnet
+        //Scanner scanner = new Scanner(System.in);
 
         int index = sonnet.indexOf(words[randomInt]);
         String nextWord = words[randomInt];
